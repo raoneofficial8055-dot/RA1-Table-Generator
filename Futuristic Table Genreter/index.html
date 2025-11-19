@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Table Generator | RA1</title>
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+<link rel="shortcut icon" href="favicon-48x48.png" type="image/x-icon">
+
+</head>
+
+<body>
+  <div class="toggle-container">
+    <span>🩸 RA1</span>
+    <div class="toggle" id="themeToggle"></div>
+    <span>🍼 Baby</span>
+  </div>
+
+  <div class="back">
+    <form class="input" id="tableForm">
+      <input type="number" id="tableNum" class="inp" placeholder="Which number’s table?" required><br><br>
+      <input type="submit" class="button" value="G e n e r a t e">
+    </form>
+
+    <div class="screen" id="outputScreen">
+      <h3 style="color:red; text-align:center;">Your Table Will Appear Here</h3>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('/service-worker.js')
+        .then(reg => console.log('✅ Service Worker Registered'))
+        .catch(err => console.log('❌ Service Worker Error:', err));
+    });
+  }
+</script>
+</body>
+</html>
